@@ -1,7 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Leaf } from "lucide-react";
 
-import { BrandMark } from "@/components/brand/brand-mark";
 import { LeafTrailBackground } from "@/components/brand/leaf-trail-background";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Badge } from "@/components/ui/badge";
@@ -32,7 +32,14 @@ export function Hero() {
 
       <div className="container-page relative py-16 sm:py-20 lg:py-28">
         <FadeIn className="mb-12 flex justify-center lg:mb-16">
-          <BrandMark variant="stacked" size="md" />
+          <Image
+            src={siteConfig.logo.src}
+            alt={siteConfig.logo.alt}
+            width={siteConfig.logo.width}
+            height={siteConfig.logo.height}
+            priority
+            className="h-24 w-auto object-contain mix-blend-multiply sm:h-32 lg:h-40"
+          />
         </FadeIn>
 
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">

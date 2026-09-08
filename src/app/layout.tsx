@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Marck_Script, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -16,14 +16,6 @@ const headingFont = Playfair_Display({
 const bodyFont = Plus_Jakarta_Sans({
   variable: "--font-body",
   subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-/** Marka imzasındaki ("Selin Uzun") el yazısı görünüm için. */
-const scriptFont = Marck_Script({
-  variable: "--font-script",
-  weight: "400",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -53,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.locale}
-      className={`${headingFont.variable} ${bodyFont.variable} ${scriptFont.variable} h-full`}
+      className={`${headingFont.variable} ${bodyFont.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />

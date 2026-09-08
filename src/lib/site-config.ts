@@ -10,6 +10,13 @@ export const siteConfig = {
     "Gerçek hayata uygun, kişiye özel beslenme koçluğu. Uzman diyetisyen Selin Uzun ile online veya yüz yüze randevu alın.",
   url: "https://example.com",
   locale: "tr",
+  /** Orijinal logo görseli — beyaz zemini kaldırmak için `mix-blend-multiply` ile render edilir. */
+  logo: {
+    src: "/images/logo.png",
+    alt: "Diyetisyen Selin Uzun logosu",
+    width: 899,
+    height: 479,
+  },
   nav: [
     { label: "Anasayfa", href: "/" },
     { label: "Hizmetler", href: "/#hizmetler" },

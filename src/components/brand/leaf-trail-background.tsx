@@ -5,9 +5,8 @@ type Leaf = { x: number; y: number; rotate: number; scale: number; opacity: numb
 /**
  * Hero arka planı için soyut, dağınık yaprak izleri.
  *
- * `BrandMark`'ın imza altındaki kıvrım çizgisinin doğal bir devamı gibi
- * hissettirmesi için sage yeşili, düşük opaklıklı ve tamamen dekoratiftir
- * (`aria-hidden`, `pointer-events-none`).
+ * Sitenin doğal/organik hissini güçlendiren, sage yeşili, düşük opaklıklı
+ * ve tamamen dekoratif bir katman (`aria-hidden`, `pointer-events-none`).
  */
 const LEAVES: Leaf[] = [
   { x: 90, y: 40, rotate: -15, scale: 1.4, opacity: 0.16 },

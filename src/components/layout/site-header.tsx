@@ -1,22 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { BrandMark } from "@/components/brand/brand-mark";
 import { LotusIcon } from "@/components/brand/lotus-icon";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
 /**
  * Yapışkan (sticky), yarı saydam üst navigasyon.
- * Marka imzası kod tabanlı `BrandMark` ile üretilir (raster logo yok, beyaz
- * kutu yok) — sitenin krem arka planıyla doğal biçimde kaynaşır.
- * Mobilde sadece marka + CTA görünür; bağlantılar `md` ile birlikte açılır.
+ *
+ * Marka logosu orijinal görsel dosyasından render edilir; `mix-blend-multiply`
+ * beyaz zemini eritir, böylece logo krem arka planla doğal biçimde kaynaşır
+ * (beyaz kutu görünmez). Mobilde sadece logo + CTA görünür; bağlantılar
+ * `md` ile birlikte açılır.
  */
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label={`${siteConfig.fullName} ana sayfa`}>
-          <BrandMark variant="horizontal" size="sm" />
+      <div className="container-page flex items-center justify-between gap-4 py-3">
+        <Link
+          href="/"
+          className="flex items-center bg-background"
+          aria-label={`${siteConfig.fullName} ana sayfa`}
+        >
+          <Image
+            src={siteConfig.logo.src}
+            alt={siteConfig.logo.alt}
+            width={siteConfig.logo.width}
+            height={siteConfig.logo.height}
+            priority
+            className="h-16 w-auto object-contain mix-blend-multiply sm:h-20"
+          />
         </Link>
 
         <nav aria-label="Ana menü" className="hidden md:block">
