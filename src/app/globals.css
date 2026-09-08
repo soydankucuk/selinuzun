@@ -11,6 +11,7 @@
   /* Typography */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading), ui-serif, Georgia, serif;
+  --font-script: var(--font-script), cursive;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Brand palette (raw scales) */

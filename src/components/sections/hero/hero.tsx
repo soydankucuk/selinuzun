@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Leaf } from "lucide-react";
 
+import { BrandMark } from "@/components/brand/brand-mark";
+import { LeafTrailBackground } from "@/components/brand/leaf-trail-background";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,9 +27,16 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_20%_10%,var(--color-sage-50),transparent_70%)]"
       />
+      {/* İmzadaki kıvrım çizgisinin devamı gibi akan soyut yaprak izleri */}
+      <LeafTrailBackground />
 
-      <div className="container-page relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-28">
-        <div className="flex flex-col items-start gap-6">
+      <div className="container-page relative py-16 sm:py-20 lg:py-28">
+        <FadeIn className="mb-12 flex justify-center lg:mb-16">
+          <BrandMark variant="stacked" size="md" />
+        </FadeIn>
+
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="flex flex-col items-start gap-6">
           <FadeIn>
             <Badge
               variant="secondary"
@@ -87,9 +96,10 @@ export function Hero() {
               ))}
             </ul>
           </FadeIn>
-        </div>
+          </div>
 
-        <HeroVisual />
+          <HeroVisual />
+        </div>
       </div>
     </section>
   );
