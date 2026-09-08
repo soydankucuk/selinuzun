@@ -1,12 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Leaf } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
 /**
- * Sticky, translucent top navigation.
- * Mobile-first: brand + CTA only on small screens; links appear from `md`.
+ * Yapışkan (sticky), yarı saydam üst navigasyon.
+ * Mobilde sadece logo + CTA görünür; bağlantılar `md` ile birlikte açılır.
  */
 export function SiteHeader() {
   return (
@@ -14,16 +14,20 @@ export function SiteHeader() {
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2 font-heading text-xl font-semibold text-foreground"
-          aria-label={`${siteConfig.name} home`}
+          className="flex items-center"
+          aria-label={`${siteConfig.fullName} ana sayfa`}
         >
-          <span className="grid size-8 place-items-center rounded-xl bg-sage-100 text-sage-600">
-            <Leaf className="size-4" aria-hidden />
-          </span>
-          {siteConfig.name}
+          <Image
+            src={siteConfig.logo.src}
+            alt={siteConfig.logo.alt}
+            width={200}
+            height={200}
+            priority
+            className="h-12 w-auto object-contain sm:h-14"
+          />
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Ana menü" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm font-medium text-muted-foreground">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>

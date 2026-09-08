@@ -1,15 +1,44 @@
-import { CalendarCheck, HeartHandshake, Sparkles } from "lucide-react";
+import fs from "node:fs";
+import path from "node:path";
+
+import Image from "next/image";
+import { Camera, CalendarCheck, HeartHandshake, Sparkles } from "lucide-react";
 
 import { FadeIn } from "@/components/motion/fade-in";
 
 /**
- * Decorative right-hand composition: organic gradient shapes + floating trust cards.
- * Replace the central shape with a real photo (`next/image`) once assets exist.
+ * Selin'in profesyonel fotoğrafı buraya eklenecek.
+ * Dosyayı `public/images/selin-uzun.jpg` (veya .jpeg / .png) olarak
+ * eklediğinde bu bileşen otomatik olarak gerçek fotoğrafı gösterir —
+ * kod değişikliği gerekmez.
+ */
+const PORTRAIT_CANDIDATES = [
+  "selin-uzun.jpg",
+  "selin-uzun.jpeg",
+  "selin-uzun.png",
+  "selin-uzun.webp",
+];
+
+function findPortraitSrc(): string | null {
+  for (const filename of PORTRAIT_CANDIDATES) {
+    const absolutePath = path.join(process.cwd(), "public", "images", filename);
+    if (fs.existsSync(absolutePath)) {
+      return `/images/${filename}`;
+    }
+  }
+  return null;
+}
+
+/**
+ * Sağ taraftaki görsel kompozisyon: diyetisyenin fotoğrafı (veya yer tutucu) +
+ * güven veren bilgi kartları.
  */
 export function HeroVisual() {
+  const portraitSrc = findPortraitSrc();
+
   return (
     <div className="relative mx-auto aspect-4/5 w-full max-w-md lg:max-w-none">
-      {/* Ambient blobs */}
+      {/* Işıltılı arka plan lekeleri */}
       <div
         aria-hidden
         className="absolute -top-8 -right-8 size-56 rounded-full bg-terracotta-100 blur-3xl"
@@ -19,27 +48,39 @@ export function HeroVisual() {
         className="absolute -bottom-10 -left-10 size-64 rounded-full bg-sage-200/70 blur-3xl"
       />
 
-      {/* Image placeholder (organic shape) */}
       <FadeIn delay={0.2} distance={24} className="relative h-full">
-        <div className="h-full w-full overflow-hidden rounded-[3rem_5rem_3rem_5rem] bg-linear-to-br from-sage-200 via-cream-200 to-terracotta-100 shadow-soft-lg">
-          <div className="flex h-full items-center justify-center p-10 text-center">
-            <p className="max-w-xs font-heading text-2xl leading-snug text-sage-700/80 italic sm:text-3xl">
-              &ldquo;Food should feel like care, not control.&rdquo;
-            </p>
-          </div>
+        <div className="relative h-full w-full overflow-hidden rounded-[3rem_5rem_3rem_5rem] shadow-soft-lg">
+          {portraitSrc ? (
+            <Image
+              src={portraitSrc}
+              alt="Diyetisyen Selin Uzun"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              className="object-cover"
+            />
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-5 bg-linear-to-br from-sage-200 via-cream-200 to-terracotta-100 p-10 text-center">
+              <span className="grid size-16 place-items-center rounded-full bg-cream-50/80 text-sage-600 shadow-soft">
+                <Camera className="size-7" aria-hidden />
+              </span>
+              <p className="max-w-xs font-heading text-2xl leading-snug text-sage-700/80 italic sm:text-3xl">
+                &ldquo;Beslenme; kontrol değil, şefkat olmalı.&rdquo;
+              </p>
+              <p className="text-xs font-medium tracking-wide text-sage-700/60 uppercase">
+                Selin Uzun&apos;un fotoğrafı yakında burada
+              </p>
+            </div>
+          )}
         </div>
       </FadeIn>
 
-      {/* Floating cards */}
-      <FadeIn
-        delay={0.5}
-        distance={20}
-        className="absolute top-8 left-2 sm:-left-10"
-      >
+      {/* Yüzen bilgi kartları */}
+      <FadeIn delay={0.5} distance={20} className="absolute top-8 left-2 sm:-left-10">
         <TrustCard
           icon={<CalendarCheck className="size-5" aria-hidden />}
-          title="Next available"
-          subtitle="Tomorrow, 10:30"
+          title="En yakın randevu"
+          subtitle="Yarın, 10:30"
           tone="sage"
         />
       </FadeIn>
@@ -51,8 +92,8 @@ export function HeroVisual() {
       >
         <TrustCard
           icon={<HeartHandshake className="size-5" aria-hidden />}
-          title="500+ clients"
-          subtitle="Guided with care"
+          title="500+ danışan"
+          subtitle="Özenle yönlendirildi"
           tone="terracotta"
         />
       </FadeIn>
@@ -64,8 +105,8 @@ export function HeroVisual() {
       >
         <TrustCard
           icon={<Sparkles className="size-5" aria-hidden />}
-          title="No crash diets"
-          subtitle="Sustainable habits only"
+          title="Şok diyet yok"
+          subtitle="Sadece sürdürülebilir alışkanlıklar"
           tone="sage"
         />
       </FadeIn>

@@ -1,23 +1,28 @@
 /**
- * Single source of truth for brand/site metadata.
- * Swap these values once the dietitian's real details are available.
+ * Marka/site meta bilgileri için tek referans nokta.
+ * İsim, açıklama veya CTA metinlerini değiştirmek için burayı düzenleyin.
  */
 export const siteConfig = {
-  name: "Nourish",
-  tagline: "Holistic nutrition, tailored to your life",
+  name: "Selin Uzun",
+  fullName: "Diyetisyen Selin Uzun",
+  tagline: "Yaşamınıza özel, bütünsel beslenme danışmanlığı",
   description:
-    "Personalised nutrition coaching that fits real life. Book an online or in-person consultation with a registered dietitian.",
+    "Gerçek hayata uygun, kişiye özel beslenme koçluğu. Uzman diyetisyen Selin Uzun ile online veya yüz yüze randevu alın.",
   url: "https://example.com",
-  locale: "en",
+  locale: "tr",
+  logo: {
+    src: "/images/logo.jpg",
+    alt: "Diyetisyen Selin Uzun logosu",
+  },
   nav: [
-    { label: "Services", href: "/#services" },
-    { label: "About", href: "/#about" },
-    { label: "Approach", href: "/#approach" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "Hizmetler", href: "/#hizmetler" },
+    { label: "Hakkımda", href: "/#hakkimda" },
+    { label: "Yaklaşımım", href: "/#yaklasim" },
+    { label: "SSS", href: "/#sss" },
   ],
   cta: {
-    primary: { label: "Book a consultation", href: "/book" },
-    secondary: { label: "Explore services", href: "/#services" },
+    primary: { label: "Randevu Al", href: "/randevu" },
+    secondary: { label: "Hizmetleri Keşfet", href: "/#hizmetler" },
   },
 } as const;
 

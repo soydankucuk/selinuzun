@@ -8,15 +8,11 @@ import { siteConfig } from "@/lib/site-config";
 
 import { HeroVisual } from "./hero-visual";
 
-const trustSignals = [
-  "Registered dietitian",
-  "Online & in-person",
-  "Personalised plans",
-];
+const trustSignals = ["Uzman Diyetisyen", "Online & Yüz Yüze", "Kişiye Özel Planlar"];
 
 /**
- * Landing hero. Server component; motion is delegated to `FadeIn`.
- * Layout: single column on mobile, two columns from `lg`.
+ * Anasayfa hero bölümü. Server component; animasyonlar `FadeIn` üzerinden.
+ * Düzen: mobilde tek sütun, `lg` ile birlikte iki sütun.
  */
 export function Hero() {
   return (
@@ -24,7 +20,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden"
     >
-      {/* Soft radial backdrop */}
+      {/* Yumuşak radyal arka plan */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_20%_10%,var(--color-sage-50),transparent_70%)]"
@@ -38,7 +34,7 @@ export function Hero() {
               className="h-auto gap-1.5 rounded-full bg-sage-100 px-3 py-1.5 text-sage-700 [&>svg]:size-3.5!"
             >
               <Leaf className="size-3.5" aria-hidden />
-              Holistic nutrition coaching
+              Bütünsel Beslenme Danışmanlığı
             </Badge>
           </FadeIn>
 
@@ -47,21 +43,24 @@ export function Hero() {
               id="hero-heading"
               className="text-4xl leading-[1.1] font-medium sm:text-5xl lg:text-6xl"
             >
-              Nourish your body.{" "}
-              <span className="text-gradient-sage italic">Reclaim</span> your
-              energy.
+              Bedenini besle,{" "}
+              <span className="text-gradient-sage italic">enerjini</span> geri
+              kazan.
             </h1>
           </FadeIn>
 
           <FadeIn delay={0.2}>
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Evidence-based nutrition guidance that fits your lifestyle — no
-              extremes, no guilt. Work one-on-one with a dietitian who listens
-              first and builds a plan around you.
+              Yaşam tarzınıza uygun, bilimsel temelli beslenme rehberliği —
+              aşırı diyetler ve suçluluk hissi yok. Önce sizi dinleyen, sonra
+              size özel bir plan oluşturan bir diyetisyenle birebir çalışın.
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.3} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <FadeIn
+            delay={0.3}
+            className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+          >
             <Button asChild size="xl">
               <Link href={siteConfig.cta.primary.href}>
                 {siteConfig.cta.primary.label}
