@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-cta hover:bg-sage-600 hover:shadow-soft-lg",
+          "bg-primary text-primary-foreground shadow-cta transition-transform duration-300 ease-[var(--ease-out-soft)] hover:scale-[1.02] hover:bg-sage-600 hover:shadow-soft-lg",
         accent:
-          "bg-accent text-accent-foreground shadow-soft hover:bg-terracotta-600",
+          "bg-accent text-accent-foreground shadow-soft transition-transform duration-300 ease-[var(--ease-out-soft)] hover:scale-[1.02] hover:bg-terracotta-600 hover:shadow-soft-lg",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:

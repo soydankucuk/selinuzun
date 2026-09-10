@@ -1,5 +1,7 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
+import { Toaster } from "@/components/ui/sonner";
 
 /**
  * Halka açık pazarlama sayfaları (anasayfa, /randevu, vb.) için ortak kabuk.
@@ -12,6 +14,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <WhatsAppFab />
+      <Toaster position="top-center" />
     </div>
   );
 }

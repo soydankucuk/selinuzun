@@ -25,8 +25,9 @@ export function LeafTrailBackground() {
   return (
     <svg
       aria-hidden
-      viewBox="0 0 1200 700"
+      viewBox="-80 -80 1360 860"
       preserveAspectRatio="xMidYMid slice"
+      overflow="visible"
       className="pointer-events-none absolute inset-0 h-full w-full text-sage-500"
     >
       <path

@@ -189,6 +189,7 @@
   html {
     @apply font-sans antialiased;
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -204,7 +205,7 @@
   }
 
   p {
-    @apply text-pretty;
+    @apply text-pretty leading-[1.75];
   }
 
   button:not(:disabled),
@@ -233,4 +234,29 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@utility animate-whatsapp-pulse {
+  animation: whatsapp-pulse 2.4s var(--ease-out-soft) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-whatsapp-pulse {
+    animation: none;
+  }
 }

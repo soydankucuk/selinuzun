@@ -21,13 +21,32 @@ export const siteConfig = {
     { label: "Anasayfa", href: "/" },
     { label: "Hizmetler", href: "/#hizmetler" },
     { label: "Hakkımda", href: "/#hakkimda" },
-    { label: "Blog", href: "/blog" },
+    { label: "Blog", href: "/#blog" },
     { label: "İletişim", href: "/#iletisim" },
   ],
   cta: {
     primary: { label: "Randevu Al", href: "/randevu" },
+    hero: { label: "Hemen Randevu Al", href: "/randevu" },
     secondary: { label: "Hizmetleri Keşfet", href: "/#hizmetler" },
   },
+  contact: {
+    /** E.164, + ve boşluksuz. Gerçek numarayı buraya yazın. */
+    whatsappPhone: "905550000000",
+    whatsappGreeting:
+      "Merhaba Selin Hanım, randevu hakkında bilgi almak istiyorum.",
+    email: "merhaba@selinuzun.com",
+    address: "Bağdat Caddesi No: 00, Kadıköy / İstanbul",
+    instagram: {
+      handle: "@dyt.selinuzun",
+      href: "https://instagram.com/dyt.selinuzun",
+    },
+  },
 } as const;
+
+export function getWhatsAppUrl() {
+  const phone = siteConfig.contact.whatsappPhone.replace(/\D/g, "");
+  const text = encodeURIComponent(siteConfig.contact.whatsappGreeting);
+  return `https://wa.me/${phone}?text=${text}`;
+}
 
 export type SiteConfig = typeof siteConfig;

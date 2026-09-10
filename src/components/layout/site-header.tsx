@@ -16,7 +16,7 @@ import { siteConfig } from "@/lib/site-config";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="container-page flex items-center justify-between gap-4 py-3">
+      <div className="container-page flex items-center justify-between gap-4 py-3 sm:py-3.5">
         <Link
           href="/"
           className="flex items-center bg-background"
