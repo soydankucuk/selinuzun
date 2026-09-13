@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { AppointmentFieldErrors } from "@/lib/actions/appointments";
 import type { Service } from "@/lib/data/services";
+import { formatPhoneInput } from "@/lib/phone";
 
 const currencyFormatter = new Intl.NumberFormat("tr-TR", {
   style: "currency",
@@ -94,10 +95,12 @@ export function DetailsStep({
             id="guestPhone"
             name="guestPhone"
             type="tel"
-            placeholder="05xx xxx xx xx"
+            inputMode="numeric"
+            placeholder="5xx xxx xx xx"
             autoComplete="tel"
+            maxLength={13}
             value={guestPhone}
-            onChange={(event) => onGuestPhoneChange(event.target.value)}
+            onChange={(event) => onGuestPhoneChange(formatPhoneInput(event.target.value))}
             aria-invalid={Boolean(fieldErrors?.guestPhone)}
             required
           />

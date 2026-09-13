@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { PHONE_FORMAT_ERROR } from "@/lib/phone";
 
 export type AppointmentFieldErrors = Partial<
   Record<"serviceId" | "date" | "time" | "guestName" | "guestPhone", string>
@@ -12,6 +13,7 @@ export type AppointmentFormState = {
   fieldErrors?: AppointmentFieldErrors;
 };
 
+/** Ham (boşluksuz) telefon: opsiyonel +90/0 öneki + 5 ile başlayan 10 hane. */
 const TURKISH_PHONE_REGEX = /^(?:\+90|0)?5\d{9}$/;
 
 function todayIsoDate() {
@@ -47,10 +49,8 @@ export async function submitAppointment(
   else if (appointmentDate < todayIsoDate())
     fieldErrors.date = "Geçmiş bir tarih seçilemez.";
   if (!startTime) fieldErrors.time = "Lütfen bir saat seçin.";
-  if (guestName.length < 3)
-    fieldErrors.guestName = "Ad soyad en az 3 karakter olmalı.";
-  if (!TURKISH_PHONE_REGEX.test(guestPhone))
-    fieldErrors.guestPhone = "Geçerli bir telefon numarası girin (örn. 05xx xxx xx xx).";
+  if (guestName.length < 1) fieldErrors.guestName = "Lütfen adınızı girin.";
+  if (!TURKISH_PHONE_REGEX.test(guestPhone)) fieldErrors.guestPhone = PHONE_FORMAT_ERROR;
 
   if (Object.keys(fieldErrors).length > 0) {
     return { status: "error", fieldErrors, message: "Lütfen formu kontrol edin." };
