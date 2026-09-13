@@ -27,7 +27,7 @@ export function DietitianPortrait({
         fill
         priority={priority}
         sizes={sizes}
-        className="object-contain object-[center_8%] scale-[1.28]"
+        className="object-contain object-top"
       />
     </div>
   );

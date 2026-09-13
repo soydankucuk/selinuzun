@@ -1,4 +1,5 @@
 import { CalendarCheck, HeartHandshake, Sparkles } from "lucide-react";
+import { cn } from "cn";
 
 import { DietitianPortrait } from "@/components/brand/dietitian-portrait";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion/fade-in";
@@ -28,21 +29,26 @@ export function HeroVisual() {
         stagger={0.16}
         className="pointer-events-none absolute inset-0 z-10"
       >
-        <StaggerItem className="absolute top-8 left-2 sm:-left-10">
+        {/* Mobilde portre kartı dar olduğu için üst kart, saç çizgisinin
+            üstünde kalacak şekilde küçültülüp yukarı taşınır; yüz her zaman
+            açıkta kalır. sm ve üstünde orijinal, daha büyük yerleşim döner. */}
+        <StaggerItem className="absolute top-1 left-1 sm:top-8 sm:-left-10">
           <TrustCard
-            icon={<CalendarCheck className="size-5" aria-hidden />}
+            icon={<CalendarCheck className="size-4 sm:size-5" aria-hidden />}
             title="En yakın randevu"
             subtitle="Yarın, 10:30"
             tone="sage"
+            compact
           />
         </StaggerItem>
 
-        <StaggerItem className="absolute right-2 bottom-16 sm:-right-8">
+        <StaggerItem className="absolute right-1 bottom-3 sm:right-2 sm:bottom-16 sm:-right-8">
           <TrustCard
-            icon={<HeartHandshake className="size-5" aria-hidden />}
+            icon={<HeartHandshake className="size-4 sm:size-5" aria-hidden />}
             title="500+ danışan"
             subtitle="Özenle yönlendirildi"
             tone="terracotta"
+            compact
           />
         </StaggerItem>
 
@@ -64,6 +70,8 @@ type TrustCardProps = {
   title: string;
   subtitle: string;
   tone: "sage" | "terracotta";
+  /** Mobilde daha küçük dolgu/tipografi — portredeki yüz alanını korur. */
+  compact?: boolean;
 };
 
 const toneStyles: Record<TrustCardProps["tone"], string> = {
@@ -71,17 +79,42 @@ const toneStyles: Record<TrustCardProps["tone"], string> = {
   terracotta: "bg-terracotta-100 text-terracotta-600",
 };
 
-function TrustCard({ icon, title, subtitle, tone }: TrustCardProps) {
+function TrustCard({ icon, title, subtitle, tone, compact = false }: TrustCardProps) {
   return (
-    <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-border/60 bg-card/90 px-4 py-3 shadow-soft backdrop-blur">
+    <div
+      className={cn(
+        "pointer-events-auto flex items-center rounded-2xl border border-border/60 bg-card/90 shadow-soft backdrop-blur",
+        compact ? "gap-2 px-2.5 py-1.5 sm:gap-3 sm:px-4 sm:py-3" : "gap-3 px-4 py-3",
+      )}
+    >
       <span
-        className={`grid size-10 shrink-0 place-items-center rounded-xl ${toneStyles[tone]}`}
+        className={cn(
+          "grid shrink-0 place-items-center rounded-xl",
+          compact ? "size-7 sm:size-10" : "size-10",
+          toneStyles[tone],
+        )}
       >
         {icon}
       </span>
       <div className="leading-tight">
-        <p className="text-sm leading-snug font-semibold">{title}</p>
-        <p className="text-xs leading-relaxed text-muted-foreground">{subtitle}</p>
+        <p
+          className={cn(
+            "font-semibold",
+            compact ? "text-[0.7rem] leading-snug sm:text-sm" : "text-sm leading-snug",
+          )}
+        >
+          {title}
+        </p>
+        <p
+          className={cn(
+            "text-muted-foreground",
+            compact
+              ? "text-[0.6rem] leading-tight sm:text-xs sm:leading-relaxed"
+              : "text-xs leading-relaxed",
+          )}
+        >
+          {subtitle}
+        </p>
       </div>
     </div>
   );
