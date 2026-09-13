@@ -31,7 +31,7 @@ export const siteConfig = {
   },
   contact: {
     /** E.164, + ve boşluksuz. Gerçek numarayı buraya yazın. */
-    whatsappPhone: "905550000000",
+    whatsappPhone: "905459857606",
     whatsappGreeting:
       "Merhaba Selin Hanım, randevu hakkında bilgi almak istiyorum.",
     email: "merhaba@selinuzun.com",

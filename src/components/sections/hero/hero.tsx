@@ -46,7 +46,8 @@ export function Hero() {
                 className="max-w-[14ch] text-4xl leading-[1.12] font-medium sm:text-5xl lg:text-6xl lg:leading-[1.08]"
               >
                 Bedenini besle,{" "}
-                <span className="text-gradient-sage italic">enerjini</span> geri
+                <span className="text-gradient-sage inline-block pr-[0.22em] italic">enerjini</span>{" "}
+                geri
                 kazan.
               </h1>
             </StaggerItem>

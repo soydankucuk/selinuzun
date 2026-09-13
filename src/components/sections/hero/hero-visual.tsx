@@ -1,41 +1,13 @@
-import fs from "node:fs";
-import path from "node:path";
+import { CalendarCheck, HeartHandshake, Sparkles } from "lucide-react";
 
-import Image from "next/image";
-import { Camera, CalendarCheck, HeartHandshake, Sparkles } from "lucide-react";
-
+import { DietitianPortrait } from "@/components/brand/dietitian-portrait";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion/fade-in";
-
-/**
- * Selin'in profesyonel fotoğrafı buraya eklenecek.
- * Dosyayı `public/images/selin-uzun.jpg` (veya .jpeg / .png) olarak
- * eklediğinde bu bileşen otomatik olarak gerçek fotoğrafı gösterir —
- * kod değişikliği gerekmez.
- */
-const PORTRAIT_CANDIDATES = [
-  "selin-uzun.jpg",
-  "selin-uzun.jpeg",
-  "selin-uzun.png",
-  "selin-uzun.webp",
-];
-
-function findPortraitSrc(): string | null {
-  for (const filename of PORTRAIT_CANDIDATES) {
-    const absolutePath = path.join(process.cwd(), "public", "images", filename);
-    if (fs.existsSync(absolutePath)) {
-      return `/images/${filename}`;
-    }
-  }
-  return null;
-}
 
 /**
  * Sağ taraftaki görsel kompozisyon: diyetisyenin fotoğrafı (veya yer tutucu) +
  * güven veren bilgi kartları.
  */
 export function HeroVisual() {
-  const portraitSrc = findPortraitSrc();
-
   return (
     <div className="relative mx-auto aspect-4/5 w-full max-w-lg overflow-visible lg:max-w-none">
       <div
@@ -48,34 +20,7 @@ export function HeroVisual() {
       />
 
       <FadeIn delay={0.18} distance={28} className="relative h-full">
-        <div className="relative h-full w-full overflow-hidden rounded-[3rem_5rem_3rem_5rem] shadow-soft-lg ring-1 ring-cream-50/70">
-          {portraitSrc ? (
-            <Image
-              src={portraitSrc}
-              alt="Diyetisyen Selin Uzun"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              className="object-cover object-top"
-            />
-          ) : (
-            <div className="relative flex h-full min-h-[28rem] items-center justify-center bg-linear-to-br from-sage-200 via-cream-200 to-terracotta-100 px-12 py-28 text-center sm:px-16 sm:py-32">
-              <div className="absolute top-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
-                <span className="grid size-12 place-items-center rounded-full bg-cream-50/80 text-sage-600 shadow-soft">
-                  <Camera className="size-5" aria-hidden />
-                </span>
-                <p className="text-[0.65rem] font-medium tracking-[0.16em] text-sage-700/55 uppercase">
-                  Portre yakında
-                </p>
-              </div>
-              <blockquote className="max-w-[16ch]">
-                <p className="font-heading text-2xl leading-[1.45] text-sage-700/85 italic sm:text-3xl sm:leading-[1.4]">
-                  &ldquo;Beslenme; kontrol değil, şefkat olmalı.&rdquo;
-                </p>
-              </blockquote>
-            </div>
-          )}
-        </div>
+        <DietitianPortrait priority className="h-full w-full" />
       </FadeIn>
 
       <Stagger

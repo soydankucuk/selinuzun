@@ -1,5 +1,4 @@
-import { Camera } from "lucide-react";
-
+import { DietitianPortrait } from "@/components/brand/dietitian-portrait";
 import { FadeIn } from "@/components/motion/fade-in";
 import { homeAbout } from "@/lib/home-content";
 
@@ -17,16 +16,7 @@ export function AboutSection() {
 
       <div className="container-page relative grid items-center gap-14 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-32">
         <FadeIn inView distance={28} className="mx-auto w-full max-w-md lg:max-w-none">
-          <div className="relative aspect-4/5 overflow-hidden rounded-[3rem_5rem_3rem_5rem] shadow-soft-lg ring-1 ring-cream-50/80">
-            <div className="flex h-full flex-col items-center justify-center bg-linear-to-br from-sage-200 via-cream-200 to-terracotta-100 px-10 text-center">
-              <span className="grid size-14 place-items-center rounded-full bg-cream-50/80 text-sage-600 shadow-soft">
-                <Camera className="size-6" aria-hidden />
-              </span>
-              <p className="mt-5 max-w-[16ch] font-heading text-xl leading-snug text-sage-700/80 italic sm:text-2xl">
-                Portre burada yer alacak
-              </p>
-            </div>
-          </div>
+          <DietitianPortrait className="aspect-4/5 w-full" />
         </FadeIn>
 
         <FadeIn inView delay={0.1} className="flex flex-col gap-6">
