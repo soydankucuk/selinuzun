@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { LotusIcon } from "@/components/brand/lotus-icon";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
@@ -41,12 +40,6 @@ export function SiteHeader() {
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
                 >
                   {item.label}
-                  {item.label === "Hakkımda" && (
-                    <LotusIcon
-                      className="size-3.5 text-sage-500"
-                      aria-hidden="true"
-                    />
-                  )}
                 </Link>
               </li>
             ))}

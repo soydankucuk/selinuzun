@@ -21,8 +21,8 @@ export const siteConfig = {
     { label: "Anasayfa", href: "/" },
     { label: "Hakkımda", href: "/#hakkimda" },
     { label: "Hizmetler", href: "/#hizmetler" },
-    { label: "BKİ", href: "/#bki" },
     { label: "Blog", href: "/#blog" },
+    { label: "BKİ", href: "/#bki" },
     { label: "İletişim", href: "/#iletisim" },
   ],
   cta: {
