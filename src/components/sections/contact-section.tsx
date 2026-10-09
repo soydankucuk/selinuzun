@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 import { FadeIn } from "@/components/motion/fade-in";
 import { InquiryForm } from "@/components/sections/inquiry-form";
@@ -34,6 +34,12 @@ export function ContactSection() {
             icon={<MapPin className="size-5" aria-hidden />}
             label="Adres"
             value={siteConfig.contact.address}
+          />
+          <ContactRow
+            icon={<Phone className="size-5" aria-hidden />}
+            label="Telefon"
+            value={siteConfig.contact.phoneDisplay}
+            href={`tel:+${siteConfig.contact.whatsappPhone}`}
           />
           <ContactRow
             icon={<Mail className="size-5" aria-hidden />}

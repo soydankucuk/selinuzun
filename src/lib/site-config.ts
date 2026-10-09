@@ -19,8 +19,9 @@ export const siteConfig = {
   },
   nav: [
     { label: "Anasayfa", href: "/" },
-    { label: "Hizmetler", href: "/#hizmetler" },
     { label: "Hakkımda", href: "/#hakkimda" },
+    { label: "Hizmetler", href: "/#hizmetler" },
+    { label: "BKİ", href: "/#bki" },
     { label: "Blog", href: "/#blog" },
     { label: "İletişim", href: "/#iletisim" },
   ],
@@ -30,16 +31,29 @@ export const siteConfig = {
     secondary: { label: "Hizmetleri Keşfet", href: "/#hizmetler" },
   },
   contact: {
-    /** E.164, + ve boşluksuz. Gerçek numarayı buraya yazın. */
+    /** E.164, + ve boşluksuz. WhatsApp butonu bu numaraya yazar. */
     whatsappPhone: "905459857606",
+    phoneDisplay: "0545 985 76 06",
     whatsappGreeting:
       "Merhaba Selin Hanım, randevu hakkında bilgi almak istiyorum.",
-    email: "merhaba@selinuzun.com",
-    address: "Bağdat Caddesi No: 00, Kadıköy / İstanbul",
+    email: "seelinkucuk@gmail.com",
+    address:
+      "Rumeli Mahallesi, Birim Sokak No: 2, Uysal Boulevard A Blok Daire No: 58, Çorlu / Tekirdağ",
     instagram: {
-      handle: "@dyt.selinuzun",
-      href: "https://instagram.com/dyt.selinuzun",
+      handle: "@diyetisyenselinuzun",
+      href: "https://instagram.com/diyetisyenselinuzun",
     },
+  },
+  /**
+   * Google Haritalar işletme kaydı (Çorlu kliniği).
+   * `cid`, ekrandaki “Diyetisyen Selin Uzun” kaydının kimliğidir.
+   */
+  map: {
+    title: "Diyetisyen Selin Uzun",
+    cid: "11180677230581451208",
+    latitude: 41.1466747,
+    longitude: 27.8188574,
+    zoom: 16,
   },
 } as const;
 
@@ -47,6 +61,22 @@ export function getWhatsAppUrl() {
   const phone = siteConfig.contact.whatsappPhone.replace(/\D/g, "");
   const text = encodeURIComponent(siteConfig.contact.whatsappGreeting);
   return `https://wa.me/${phone}?text=${text}`;
+}
+
+export function getMapUrl() {
+  return `https://www.google.com/maps?cid=${siteConfig.map.cid}&hl=${siteConfig.locale}`;
+}
+
+export function getMapEmbedUrl() {
+  const { cid, latitude, longitude, zoom } = siteConfig.map;
+  const params = new URLSearchParams({
+    cid,
+    ll: `${latitude},${longitude}`,
+    z: String(zoom),
+    hl: siteConfig.locale,
+    output: "embed",
+  });
+  return `https://maps.google.com/maps?${params.toString()}`;
 }
 
 export type SiteConfig = typeof siteConfig;

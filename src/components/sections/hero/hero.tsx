@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site-config";
 
 import { HeroVisual } from "./hero-visual";
 
-const trustSignals = ["Uzman Diyetisyen", "Online & Yüz Yüze", "Kişiye Özel Planlar"];
+const trustSignals = ["Online & Yüz Yüze", "Kişiye Özel Planlar"];
 
 /**
  * Anasayfa hero bölümü. Server component; animasyonlar `Stagger` üzerinden.

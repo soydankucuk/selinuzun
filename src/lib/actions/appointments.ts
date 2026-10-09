@@ -84,6 +84,8 @@ export async function submitAppointment(
   });
 
   if (error) {
+    console.error("[submitAppointment] insert failed:", error);
+
     // appointments_no_double_booking_idx ihlali: bu saat az önce dolmuş.
     if (error.code === "23505") {
       return {

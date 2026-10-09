@@ -1,4 +1,4 @@
-import { CalendarCheck, HeartHandshake, Sparkles } from "lucide-react";
+import { CalendarCheck, Sparkles } from "lucide-react";
 import { cn } from "cn";
 
 import { DietitianPortrait } from "@/components/brand/dietitian-portrait";
@@ -38,16 +38,6 @@ export function HeroVisual() {
             title="En yakın randevu"
             subtitle="Yarın, 10:30"
             tone="sage"
-            compact
-          />
-        </StaggerItem>
-
-        <StaggerItem className="absolute right-1 bottom-3 sm:right-2 sm:bottom-16 sm:-right-8">
-          <TrustCard
-            icon={<HeartHandshake className="size-4 sm:size-5" aria-hidden />}
-            title="500+ danışan"
-            subtitle="Özenle yönlendirildi"
-            tone="terracotta"
             compact
           />
         </StaggerItem>
