@@ -5,7 +5,6 @@ import { tr } from "date-fns/locale";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import type { AppointmentFieldErrors } from "@/lib/actions/appointments";
 import type { Service } from "@/lib/data/services";
 import { formatPhoneInput } from "@/lib/phone";
@@ -20,23 +19,23 @@ export function DetailsStep({
   service,
   date,
   time,
-  guestName,
+  firstName,
+  lastName,
   guestPhone,
-  notes,
-  onGuestNameChange,
+  onFirstNameChange,
+  onLastNameChange,
   onGuestPhoneChange,
-  onNotesChange,
   fieldErrors,
 }: {
   service: Service | null;
   date: Date | undefined;
   time: string | null;
-  guestName: string;
+  firstName: string;
+  lastName: string;
   guestPhone: string;
-  notes: string;
-  onGuestNameChange: (value: string) => void;
+  onFirstNameChange: (value: string) => void;
+  onLastNameChange: (value: string) => void;
   onGuestPhoneChange: (value: string) => void;
-  onNotesChange: (value: string) => void;
   fieldErrors?: AppointmentFieldErrors;
 }) {
   return (
@@ -73,23 +72,40 @@ export function DetailsStep({
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="guestName">Ad Soyad</Label>
+          <Label htmlFor="firstName">İsim</Label>
           <Input
-            id="guestName"
-            name="guestName"
-            placeholder="Ayşe Yılmaz"
-            autoComplete="name"
-            value={guestName}
-            onChange={(event) => onGuestNameChange(event.target.value)}
-            aria-invalid={Boolean(fieldErrors?.guestName)}
+            id="firstName"
+            name="firstName"
+            placeholder="Ayşe"
+            autoComplete="given-name"
+            value={firstName}
+            onChange={(event) => onFirstNameChange(event.target.value)}
+            aria-invalid={Boolean(fieldErrors?.firstName)}
             required
           />
-          {fieldErrors?.guestName && (
-            <p className="text-xs text-destructive">{fieldErrors.guestName}</p>
+          {fieldErrors?.firstName && (
+            <p className="text-xs text-destructive">{fieldErrors.firstName}</p>
           )}
         </div>
 
         <div className="flex flex-col gap-2">
+          <Label htmlFor="lastName">Soyisim</Label>
+          <Input
+            id="lastName"
+            name="lastName"
+            placeholder="Yılmaz"
+            autoComplete="family-name"
+            value={lastName}
+            onChange={(event) => onLastNameChange(event.target.value)}
+            aria-invalid={Boolean(fieldErrors?.lastName)}
+            required
+          />
+          {fieldErrors?.lastName && (
+            <p className="text-xs text-destructive">{fieldErrors.lastName}</p>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-2 sm:col-span-2">
           <Label htmlFor="guestPhone">Telefon</Label>
           <Input
             id="guestPhone"
@@ -108,18 +124,6 @@ export function DetailsStep({
             <p className="text-xs text-destructive">{fieldErrors.guestPhone}</p>
           )}
         </div>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="notes">Eklemek istediğiniz bir not var mı? (opsiyonel)</Label>
-        <Textarea
-          id="notes"
-          name="notes"
-          placeholder="Örn. hedefleriniz veya sağlık durumunuz hakkında kısa bilgi…"
-          rows={3}
-          value={notes}
-          onChange={(event) => onNotesChange(event.target.value)}
-        />
       </div>
     </div>
   );

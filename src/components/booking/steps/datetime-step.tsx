@@ -11,13 +11,13 @@ import { createClient } from "@/lib/supabase/client";
 const TIME_SLOTS = ["09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00"];
 
 export function DateTimeStep({
-  serviceId,
+  serviceIds,
   date,
   time,
   onDateChange,
   onTimeChange,
 }: {
-  serviceId: string;
+  serviceIds: string[];
   date: Date | undefined;
   time: string | null;
   onDateChange: (date: Date | undefined) => void;
@@ -26,6 +26,7 @@ export function DateTimeStep({
   const [takenSlots, setTakenSlots] = useState<string[]>([]);
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
   const today = useMemo(() => startOfToday(), []);
+  const serviceIdKey = serviceIds.join(",");
 
   useEffect(() => {
     let cancelled = false;
@@ -42,17 +43,23 @@ export function DateTimeStep({
 
     async function loadTakenSlots() {
       const supabase = createClient();
-      const { data, error } = await supabase.rpc("get_taken_slots", {
-        p_service_id: serviceId,
-        p_date: format(date as Date, "yyyy-MM-dd"),
-      });
+      const appointmentDate = format(date as Date, "yyyy-MM-dd");
+      const results = await Promise.all(
+        serviceIdKey.split(",").filter(Boolean).map((serviceId) =>
+          supabase.rpc("get_taken_slots", {
+            p_service_id: serviceId,
+            p_date: appointmentDate,
+          }),
+        ),
+      );
 
       if (cancelled) return;
-      setTakenSlots(
+      const taken = results.flatMap(({ data, error }) =>
         error || !data
           ? []
           : (data as { start_time: string }[]).map((row) => row.start_time.slice(0, 5)),
       );
+      setTakenSlots([...new Set(taken)]);
       setIsLoadingSlots(false);
     }
 
@@ -61,7 +68,7 @@ export function DateTimeStep({
     return () => {
       cancelled = true;
     };
-  }, [date, serviceId]);
+  }, [date, serviceIdKey]);
 
   return (
     <div className="grid gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">

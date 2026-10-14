@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { BookingForm } from "@/components/booking/booking-form";
 import { FadeIn } from "@/components/motion/fade-in";
-import { getActiveServices } from "@/lib/data/services";
+import { getBookingServices } from "@/lib/booking/services";
 
 export const metadata: Metadata = {
   title: "Randevu Al",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RandevuPage() {
-  const services = await getActiveServices();
+  const services = await getBookingServices();
 
   return (
     <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">

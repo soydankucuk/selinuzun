@@ -3,13 +3,16 @@
 import { createClient } from "@/lib/supabase/server";
 import { PHONE_FORMAT_ERROR } from "@/lib/phone";
 
+const POST_BOOKING_FORM_URL = "https://forms.gle/rSSZBxdXvkvRQGLP9";
+
 export type AppointmentFieldErrors = Partial<
-  Record<"serviceId" | "date" | "time" | "guestName" | "guestPhone", string>
+  Record<"serviceId" | "date" | "time" | "firstName" | "lastName" | "guestPhone", string>
 >;
 
 export type AppointmentFormState = {
   status: "idle" | "success" | "error";
   message?: string;
+  redirectUrl?: string;
   fieldErrors?: AppointmentFieldErrors;
 };
 
@@ -24,11 +27,23 @@ function todayIsoDate() {
   return `${year}-${month}-${day}`;
 }
 
+function cleanName(value: string) {
+  return value.trim().replace(/\s+/g, " ");
+}
+
+function slotTakenMessage() {
+  return {
+    status: "error" as const,
+    message:
+      "Üzgünüz, bu saat az önce başka biri tarafından alındı. Lütfen başka bir saat seçin.",
+  };
+}
+
 /**
  * `BookingForm`'un son adımında `useActionState` ile çağrılır. Misafir
  * (hesapsız) randevu talebi oluşturur — `client_id` boş bırakılır,
- * `guest_name`/`guest_phone` doldurulur. RLS, bunun sadece `status = 'pending'`
- * olarak eklenmesine izin verir (bkz. supabase/schema.sql).
+ * isim ve soyisim `guest_name` alanında birleştirilir. RLS, eklemenin sadece
+ * `status = 'pending'` olmasına izin verir (bkz. supabase/schema.sql).
  */
 export async function submitAppointment(
   _prevState: AppointmentFormState,
@@ -37,19 +52,20 @@ export async function submitAppointment(
   const serviceId = String(formData.get("serviceId") ?? "").trim();
   const appointmentDate = String(formData.get("appointmentDate") ?? "").trim();
   const startTime = String(formData.get("startTime") ?? "").trim();
-  const guestName = String(formData.get("guestName") ?? "").trim();
+  const firstName = cleanName(String(formData.get("firstName") ?? ""));
+  const lastName = cleanName(String(formData.get("lastName") ?? ""));
   const guestPhoneRaw = String(formData.get("guestPhone") ?? "").trim();
   const guestPhone = guestPhoneRaw.replace(/[\s()-]/g, "");
-  const notes = String(formData.get("notes") ?? "").trim();
 
   const fieldErrors: AppointmentFieldErrors = {};
 
-  if (!serviceId) fieldErrors.serviceId = "Lütfen bir hizmet seçin.";
+  if (!serviceId) fieldErrors.serviceId = "Lütfen bir görüşme türü seçin.";
   if (!appointmentDate) fieldErrors.date = "Lütfen bir tarih seçin.";
   else if (appointmentDate < todayIsoDate())
     fieldErrors.date = "Geçmiş bir tarih seçilemez.";
   if (!startTime) fieldErrors.time = "Lütfen bir saat seçin.";
-  if (guestName.length < 1) fieldErrors.guestName = "Lütfen adınızı girin.";
+  if (firstName.length < 1) fieldErrors.firstName = "Lütfen isminizi girin.";
+  if (lastName.length < 1) fieldErrors.lastName = "Lütfen soyisminizi girin.";
   if (!TURKISH_PHONE_REGEX.test(guestPhone)) fieldErrors.guestPhone = PHONE_FORMAT_ERROR;
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -69,17 +85,36 @@ export async function submitAppointment(
     return {
       status: "error",
       message:
-        "Seçilen hizmet artık müsait değil. Lütfen başka bir hizmet seçin.",
+        "Seçilen görüşme türü artık müsait değil. Lütfen başka bir tür seçin.",
     };
   }
+
+  const { data: activeServices } = await supabase
+    .from("services")
+    .select("id")
+    .eq("is_active", true);
+
+  const slotChecks = await Promise.all(
+    (activeServices ?? []).map((service) =>
+      supabase.rpc("get_taken_slots", {
+        p_service_id: service.id,
+        p_date: appointmentDate,
+      }),
+    ),
+  );
+  const slotIsTaken = slotChecks.some(({ data }) =>
+    (data ?? []).some(
+      (row: { start_time: string }) => String(row.start_time).slice(0, 5) === startTime,
+    ),
+  );
+  if (slotIsTaken) return slotTakenMessage();
 
   const { error } = await supabase.from("appointments").insert({
     service_id: serviceId,
     appointment_date: appointmentDate,
     start_time: startTime,
-    guest_name: guestName,
+    guest_name: `${firstName} ${lastName}`,
     guest_phone: guestPhone,
-    notes: notes || null,
     status: "pending",
   });
 
@@ -87,13 +122,7 @@ export async function submitAppointment(
     console.error("[submitAppointment] insert failed:", error);
 
     // appointments_no_double_booking_idx ihlali: bu saat az önce dolmuş.
-    if (error.code === "23505") {
-      return {
-        status: "error",
-        message:
-          "Üzgünüz, bu saat az önce başka biri tarafından alındı. Lütfen başka bir saat seçin.",
-      };
-    }
+    if (error.code === "23505") return slotTakenMessage();
 
     return {
       status: "error",
@@ -103,6 +132,6 @@ export async function submitAppointment(
 
   return {
     status: "success",
-    message: "Randevu talebiniz alındı, en kısa sürede onaylanacaktır.",
+    redirectUrl: POST_BOOKING_FORM_URL,
   };
 }

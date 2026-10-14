@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,6 @@ import { StepIndicator } from "./step-indicator";
 import { DateTimeStep } from "./steps/datetime-step";
 import { DetailsStep } from "./steps/details-step";
 import { ServiceStep } from "./steps/service-step";
-import { SuccessStep } from "./steps/success-step";
 
 const INITIAL_STATE: AppointmentFormState = { status: "idle" };
 const STEP_TRANSITION = { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const };
@@ -32,17 +31,27 @@ export function BookingForm({ services }: { services: Service[] }) {
   const [serviceId, setServiceId] = useState<string | null>(null);
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [time, setTime] = useState<string | null>(null);
-  const [guestName, setGuestName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
-  const [notes, setNotes] = useState("");
 
   const [state, formAction, isPending] = useActionState(
     submitAppointment,
     INITIAL_STATE,
   );
 
+  useEffect(() => {
+    if (state.status === "success" && state.redirectUrl) {
+      window.location.assign(state.redirectUrl);
+    }
+  }, [state]);
+
   if (state.status === "success") {
-    return <SuccessStep message={state.message} />;
+    return (
+      <p className="mx-auto max-w-md rounded-2xl bg-sage-50 px-6 py-10 text-center text-sage-700">
+        Randevunuz alındı. Formu doldurmanız için yönlendiriliyorsunuz…
+      </p>
+    );
   }
 
   const selectedService = services.find((s) => s.id === serviceId) ?? null;
@@ -94,7 +103,7 @@ export function BookingForm({ services }: { services: Service[] }) {
               transition={STEP_TRANSITION}
             >
               <DateTimeStep
-                serviceId={serviceId}
+                serviceIds={services.map((service) => service.id)}
                 date={date}
                 time={time}
                 onDateChange={(nextDate) => {
@@ -118,12 +127,12 @@ export function BookingForm({ services }: { services: Service[] }) {
                 service={selectedService}
                 date={date}
                 time={time}
-                guestName={guestName}
+                firstName={firstName}
+                lastName={lastName}
                 guestPhone={guestPhone}
-                notes={notes}
-                onGuestNameChange={setGuestName}
+                onFirstNameChange={setFirstName}
+                onLastNameChange={setLastName}
                 onGuestPhoneChange={setGuestPhone}
-                onNotesChange={setNotes}
                 fieldErrors={state.fieldErrors}
               />
             </motion.div>
