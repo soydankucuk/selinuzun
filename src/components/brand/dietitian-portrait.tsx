@@ -2,8 +2,8 @@ import Image from "next/image";
 import { cn } from "cn";
 
 /**
- * Organik çerçeve + sage/krem/terracotta geçiş. Portre şeffaf PNG;
- * siyah stüdyo zemini kartı örtmez, degrade görünür kalır.
+ * Organik çerçeveli klinik fotoğrafı. Çerçeve 4:5, kaynak 3:4 olduğu için
+ * kenarlardan hafif kırpılır; yüz ortada kalır.
  */
 export function DietitianPortrait({
   priority = false,
@@ -22,12 +22,12 @@ export function DietitianPortrait({
       )}
     >
       <Image
-        src="/images/selin-uzun.png"
+        src="/images/selin-uzun.jpg"
         alt="Diyetisyen Selin Uzun"
         fill
         priority={priority}
         sizes={sizes}
-        className="object-contain object-top"
+        className="object-cover object-center"
       />
     </div>
   );
